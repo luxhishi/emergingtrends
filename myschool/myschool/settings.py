@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'tailwind',
     'theme',
     'highschool',
+    'college',
     
 ]
 if DEBUG:

@@ -2,127 +2,370 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Winjan Academy</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    {% tailwind_css %}
+    <title>{% block title %}School Excellence Academy{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CDN (No Node.js required) -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        headline: ["Noto Serif", "serif"],
+                        body: ["Manrope", "sans-serif"],
+                    },
+                    colors: {
+                        primary: "#001e40",
+                        "primary-container": "#003366",
+                        secondary: "#006a6a",
+                        "secondary-container": "#90efef",
+                        tertiary: "#2a1c00",
+                        surface: "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#43474f",
+                        outline: "#737780",
+                        "outline-variant": "#c3c6d1",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer components {
+            .glass-effect {
+                background: rgba(247, 249, 251, 0.7);
+                backdrop-filter: blur(12px);
+                outline: 1px solid rgba(195, 198, 209, 0.15);
+            }
+            .hero-gradient {
+                background: linear-gradient(135deg, #001e40 0%, #003366 100%);
+            }
+        }
+    </style>
 </head>
+<body class="bg-surface text-on-surface font-body">
 
-<body class="bg-gray-50 font-serif leading-normal tracking-normal">
-
-<!-- Navbar -->
-<nav class="bg-white shadow">
-    <div class="container mx-auto flex justify-between items-center p-4">
-        <h1 class="text-2xl font-bold text-blue-700">Winjan Academy</h1>
-        <div class="space-x-6">
-            <a href="#" class="text-gray-700 hover:text-blue-600">Home</a>
-            <a href="#about" class="text-gray-700 hover:text-blue-600">About</a>
-            <a href="#programs" class="text-gray-700 hover:text-blue-600">Programs</a>
-            <a href="#contact" class="text-gray-700 hover:text-blue-600">Contact</a>
-        </div>
-    </div>
-</nav>
-
-<!-- Hero -->
-<section class="bg-blue-700 text-white">
-    <div class="container mx-auto px-6 py-24 text-center">
-        <h1 class="text-5xl font-bold mb-6">Welcome to Winjan Academy</h1>
-        <p class="text-xl mb-8">Inspiring students to learn, grow, and succeed.</p>
-        <a href="#programs" class="bg-white text-blue-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-200">
-            Explore Programs
-        </a>
-    </div>
-</section>
-
-<!-- About -->
-<section id="about" class="py-20">
-    <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-        <img src="{% static 'images/school.jpg' %}" class="rounded-xl shadow-lg" alt="School">
-
-        <div>
-            <h2 class="text-3xl font-bold mb-4">About Our School</h2>
-            <p class="text-gray-600 mb-4">
-                Winjan Academy is dedicated to providing quality education that nurtures creativity,
-                critical thinking, and leadership among students.
-            </p>
-            <p class="text-gray-600">
-                Our experienced teachers and modern facilities ensure a supportive learning
-                environment for every student.
-            </p>
-        </div>
-    </div>
-</section>
-
-<!-- Programs -->
-<section id="programs" class="bg-gray-100 py-20">
-    <div class="container mx-auto px-6 text-center">
-        <h2 class="text-3xl font-bold mb-12">Our Programs</h2>
-
-        <div class="grid md:grid-cols-3 gap-8">
-
-            <div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition">
-                <h3 class="text-xl font-semibold mb-4">Elementary</h3>
-                <p class="text-gray-600">
-                    Strong foundation in academics, creativity, and character development.
-                </p>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-effect h-20 flex items-center px-8 justify-between border-b border-outline-variant/10">
+        <div class="flex items-center gap-12">
+            <span class="font-headline text-xl font-bold text-primary">School Excellence</span>
+            <div class="hidden lg:flex items-center gap-8">
+                <a class="text-sm font-medium hover:text-secondary transition-colors" href="/">Home</a>
+                <a class="text-sm font-medium hover:text-secondary transition-colors" href="/highschool">High School</a>
+                <a class="text-sm font-medium hover:text-secondary transition-colors" href="#">College</a>
+                <a class="text-sm font-medium hover:text-secondary transition-colors" href="#">About</a>
+                <a class="text-sm font-medium hover:text-secondary transition-colors" href="#">Contact</a>
             </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="hidden sm:block bg-primary text-on-primary px-6 py-2 rounded-md text-sm font-semibold hover:bg-primary-container transition-all">
+                Portal Login
+            </button>
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-toggle" class="lg:hidden p-2 text-primary">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+            </button>
+        </div>
+    </nav>
 
-            <div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition">
-                <h3 class="text-xl font-semibold mb-4">Junior High</h3>
-                <p class="text-gray-600">
-                    Developing analytical thinking, collaboration, and leadership skills.
-                </p>
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-primary transform translate-x-full transition-transform duration-300 lg:hidden">
+        <div class="flex flex-col h-full p-8">
+            <div class="flex justify-between items-center mb-12">
+                <span class="font-headline text-xl font-bold text-on-primary">School Excellence</span>
+                <button id="mobile-menu-close" class="p-2 text-on-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
             </div>
-
-            <div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition">
-                <h3 class="text-xl font-semibold mb-4">Senior High</h3>
-                <p class="text-gray-600">
-                    Preparing students for university and professional careers.
-                </p>
+            <div class="flex flex-col gap-6 text-2xl font-headline text-on-primary">
+                <a href="/">Home</a>
+                <a href="#">High School</a>
+                <a href="#">College</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
             </div>
-
+            <div class="mt-auto">
+                <button class="w-full bg-secondary text-on-secondary py-4 rounded-md font-bold">Portal Login</button>
+            </div>
         </div>
     </div>
-</section>
 
-<!-- CTA -->
-<section class="bg-blue-700 text-white py-20">
-    <div class="container mx-auto text-center">
-        <h2 class="text-3xl font-bold mb-6">Start Your Journey With Us</h2>
-        <p class="mb-8">Enroll today and be part of a future of excellence.</p>
-        <a href="#contact" class="bg-white text-blue-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-200">
-            Enroll Now
-        </a>
-    </div>
-</section>
+    {% block content %}
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-[85vh] flex items-center hero-gradient overflow-hidden">
+            <div class="absolute inset-0 opacity-40 mix-blend-overlay">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1T4Y55whgbF84zX9Yu_d1Cr3D3A4sJ5zCiST7aeVrjfcn8WcIJVOoNesE-mxH14HBPE7k3mkdlZiXCLJ6aSSjjbE2j7B35nbtV-6xoyy-MBSi4OVeH7SdIZnJC68HSrQdZrtRLqg7VCgRrl4UcvKIBDmQ8ktBcDrHnBE_zjGsOsdxZoj_hoAFtqdgWXmNbCs8xIYorUmkP3zAoa_OxOpKeVLIQ79r5VLCTXqmB7SKlbL4sL9c2bsth8pgqQlvG2MOyzRoOJnh1X7h" alt="Campus" referrerPolicy="no-referrer">
+            </div>
+            <div class="container mx-auto px-8 relative z-10">
+                <div class="max-w-3xl">
+                    <span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container text-xs font-bold tracking-widest mb-6 rounded-sm uppercase">ESTABLISHED 1924</span>
+                    <h1 class="font-headline text-5xl lg:text-7xl text-on-primary leading-tight tracking-tight mb-8">
+                        The Future of <br><span class="italic text-secondary-container">Academic Leadership</span>
+                    </h1>
+                    <p class="text-lg text-on-primary/80 max-w-xl mb-10 leading-relaxed font-light">
+                        Discover an environment where intellectual curiosity meets modern innovation. We cultivate the next generation of global thinkers through rigorous research and creative exploration.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-on-primary text-primary px-8 py-4 rounded-md font-bold text-sm hover:bg-surface-container-high transition-all">
+                            Admissions Open 2024
+                        </button>
+                        <button class="glass-effect text-on-primary px-8 py-4 rounded-md font-bold text-sm border border-outline-variant/20 hover:bg-white/10 transition-all">
+                            Explore Curriculum
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-<!-- Footer -->
-<footer id="contact" class="bg-gray-900 text-gray-300 py-10">
-    <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8">
+        <!-- Directory Cards Section -->
+        <section class="py-24 bg-surface">
+            <div class="container mx-auto px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- High School -->
+                    <div class="group bg-surface-container-low p-10 rounded-xl relative overflow-hidden transition-all hover:bg-surface-container-lowest shadow-sm">
+                        <div class="flex justify-between items-start mb-12">
+                            <div class="p-3 bg-secondary/10 rounded-lg">
+                                <svg class="w-8 h-8 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+                            </div>
+                            <div class="w-24 h-24 bg-surface-container-high rounded-full overflow-hidden border-4 border-white shadow-sm">
+                                <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvz9OR-n71aOPgsV81YlztuoF3pDK4tju-OK_b0OlMb5i-fLFAOYoddzp7gbLXydUTDKkuqPS13C_lTaFRALNbf3SsCFKpBVAD9XywbTokiboDnFmY7X6tGRyIcteZSY2RY5rhXzTuxsQisLxlgF3HXbT2LmDMGrBN6dpqErxsp3_Zevqush6LBLwq-pFLdNmU0I5Lpw6EFRREPkDmmkge4s_vW7sqDLJXh-rqhOo88j4StEbeKg_f7ZCadkmxh6OeotwxHblgrvJo" alt="High school" referrerPolicy="no-referrer">
+                            </div>
+                        </div>
+                        <h2 class="font-headline text-3xl text-primary mb-4">High School</h2>
+                        <p class="text-on-surface-variant mb-8 leading-relaxed max-w-md">
+                            A preparatory journey focused on holistic development, critical thinking, and university readiness. Our program bridges curiosity with discipline.
+                        </p>
+                        <button class="text-secondary font-bold text-sm flex items-center gap-2 group-hover:gap-4 transition-all">
+                            Learn More <span>&rarr;</span>
+                        </button>
+                    </div>
 
-        <div>
-            <h3 class="text-xl font-semibold mb-4 text-white">Winjan Academy</h3>
-            <p>Empowering students with knowledge and values for the future.</p>
+                    <!-- College -->
+                    <div class="group bg-surface-container-low p-10 rounded-xl relative overflow-hidden transition-all hover:bg-surface-container-lowest shadow-sm">
+                        <div class="flex justify-between items-start mb-12">
+                            <div class="p-3 bg-primary/10 rounded-lg">
+                                <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                            </div>
+                            <div class="w-24 h-24 bg-surface-container-high rounded-full overflow-hidden border-4 border-white shadow-sm">
+                                <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARXHOk6VlCwRHJ8xQ7U_qfktqD7iHs9Lzous8RSc7H8ISVoxelWP4dAKDWJyNuNOYEoLJtm90Uru3LXqwTfJ_CtzSChm6QXWIxgyuSEnMzCQ8xfxoU2jYAswSYIWCuqOJ7yQNgv3d4ycdjEdtNQJsTzhBBrIzTLxiUYicx3ZwnATg6MYhpnsZ3eBw0r4MKLz55fXB2cu_7Y2uPwUwTEo4S_rjKXDi-bE4naBGy0EH8BgK3vRd87NCLJSOaVQIhWdJPKdpiJ1vpvRZ8" alt="College" referrerPolicy="no-referrer">
+                            </div>
+                        </div>
+                        <h2 class="font-headline text-3xl text-primary mb-4">College</h2>
+                        <p class="text-on-surface-variant mb-8 leading-relaxed max-w-md">
+                            Advanced specialized programs designed for the modern economy. Empowering students with research opportunities and professional mentorship.
+                        </p>
+                        <button class="text-secondary font-bold text-sm flex items-center gap-2 group-hover:gap-4 transition-all">
+                            Learn More <span>&rarr;</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us: Bento Grid -->
+        <section class="py-24 bg-surface-container">
+            <div class="container mx-auto px-8">
+                <div class="mb-16">
+                    <h2 class="font-headline text-4xl text-primary mb-4">Why Excellence Matters</h2>
+                    <p class="text-on-surface-variant max-w-2xl">We believe in an education that transcends the classroom. Our pillars of excellence define the standard of a global academic leader.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 grid-rows-2 gap-6 h-auto md:h-[600px]">
+                    <div class="md:col-span-2 md:row-span-1 bg-primary p-8 rounded-lg flex flex-col justify-end relative overflow-hidden group">
+                        <h3 class="font-headline text-2xl text-on-primary mb-2">Accredited Excellence</h3>
+                        <p class="text-on-primary/70 text-sm max-w-md">Ranked among the top 5% globally for research impact and innovative teaching methodologies.</p>
+                    </div>
+                    
+                    <div class="md:col-span-1 md:row-span-2 bg-surface-container-lowest p-8 rounded-lg flex flex-col items-center justify-center text-center shadow-sm">
+                        <div class="mb-6 w-32 h-32 rounded-full bg-secondary-container flex items-center justify-center">
+                            <svg class="w-12 h-12 text-on-secondary-container" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                        </div>
+                        <h3 class="font-headline text-2xl text-primary mb-4">Global Network</h3>
+                        <p class="text-on-surface-variant text-sm">Partnerships with 40+ leading universities worldwide for exchange and research collaboration.</p>
+                    </div>
+
+                    <div class="md:col-span-1 md:row-span-1 bg-secondary p-8 rounded-lg flex flex-col justify-end group">
+                        <h3 class="font-headline text-2xl text-on-secondary mb-2">Modern Labs</h3>
+                        <p class="text-on-secondary/70 text-sm">State-of-the-art facilities for STEM and artistic endeavors.</p>
+                    </div>
+
+                    <div class="md:col-span-1 md:row-span-1 bg-tertiary p-8 rounded-lg flex flex-col justify-end group">
+                        <h3 class="font-headline text-2xl text-on-secondary mb-2">Inclusive Culture</h3>
+                        <p class="text-on-secondary/70 text-sm">A vibrant community representing over 60 diverse cultures.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News & Events Section -->
+        <section class="py-24 bg-surface">
+            <div class="container mx-auto px-8">
+                <div class="flex flex-col lg:flex-row gap-16">
+                    <!-- Latest News -->
+                    <div class="lg:w-2/3">
+                        <div class="flex items-center justify-between mb-10">
+                            <h2 class="font-headline text-3xl text-primary">Latest News</h2>
+                            <a class="text-sm font-semibold text-secondary hover:underline" href="#">View All News</a>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="flex flex-col gap-4 group cursor-pointer">
+                                <div class="h-48 rounded-lg overflow-hidden bg-surface-container">
+                                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB91i7YHmS9QiLopws8noPSC3igZWx-hvo-oIqYJpgpx_ROvZR1whkkbkt9-TN9l0Ii_vhkm92hzOhBsfd_u75OuII4EKajKUD-gnChdiTRfi900b9qLWErdi8h8qyrHylA9CZonXskPrczuLW7czYTEEYVsQHeWOVv_eKON6EpVE93MheQss8A3hDzqfeIA1M9f7qbGuQqQxjnXQAErlvPsd64V1xJ2AvOT3M7nIEe9VBlD2DSYVokrNUuhf5YF65rgIsrYj8sVB7D" alt="Innovation" referrerPolicy="no-referrer">
+                                </div>
+                                <span class="text-xs font-bold text-secondary uppercase tracking-widest">Innovation</span>
+                                <h3 class="font-headline text-xl text-primary group-hover:text-secondary transition-colors">Academy Unveils New AI Research Hub</h3>
+                                <p class="text-on-surface-variant text-sm line-clamp-2">The center will serve as a collaborative space for high school and college students to explore machine learning applications.</p>
+                                <span class="text-xs text-outline italic">October 24, 2024</span>
+                            </div>
+                            <div class="flex flex-col gap-4 group cursor-pointer">
+                                <div class="h-48 rounded-lg overflow-hidden bg-surface-container">
+                                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATPVI1KLg40FNZdlwGNs_RBIcTjThlOtr-8-rfsvmAbQduxZ5KImoEGctnfcrYuKb8kyDAOqvYQhy1QmVQu8FD9fwl7J11rVKH4A0K4-HoG2mT0KF3kCSck8p5jhHgrL6B3h_mZyxAfXm3Fg3bfcSIzryjOD1YrcAi52xHz6FKLjhW-KdMIzYV7zdKJ6jahH7dqTQEDugCcTltSUSprqXRacpra85CxutRftL81VwN5XxsrxJc9rq9oXFws6JWFbWTOG-Msai38Uq2" alt="Community" referrerPolicy="no-referrer">
+                                </div>
+                                <span class="text-xs font-bold text-secondary uppercase tracking-widest">Community</span>
+                                <h3 class="font-headline text-xl text-primary group-hover:text-secondary transition-colors">Annual Founders Day Celebrations</h3>
+                                <p class="text-on-surface-variant text-sm line-clamp-2">Celebrating a century of academic excellence with alumni from around the world returning to campus.</p>
+                                <span class="text-xs text-outline italic">October 12, 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Events -->
+                    <div class="lg:w-1/3">
+                        <div class="bg-surface-container-low p-8 rounded-xl h-full border border-outline-variant/10">
+                            <h2 class="font-headline text-3xl text-primary mb-8">Upcoming Events</h2>
+                            <div class="space-y-8">
+                                <div class="flex gap-4 group cursor-pointer">
+                                    <div class="flex-shrink-0 w-14 h-14 bg-primary rounded-md flex flex-col items-center justify-center text-on-primary">
+                                        <span class="text-xs font-bold">NOV</span>
+                                        <span class="text-xl font-bold">05</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-headline text-lg text-primary group-hover:text-secondary transition-colors">Graduate Open House</h4>
+                                        <p class="text-sm text-on-surface-variant">10:00 AM — Campus Center</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 group cursor-pointer">
+                                    <div class="flex-shrink-0 w-14 h-14 bg-primary rounded-md flex flex-col items-center justify-center text-on-primary">
+                                        <span class="text-xs font-bold">NOV</span>
+                                        <span class="text-xl font-bold">12</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-headline text-lg text-primary group-hover:text-secondary transition-colors">Career Fair 2024</h4>
+                                        <p class="text-sm text-on-surface-variant">09:00 AM — Main Hall</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 group cursor-pointer">
+                                    <div class="flex-shrink-0 w-14 h-14 bg-primary rounded-md flex flex-col items-center justify-center text-on-primary">
+                                        <span class="text-xs font-bold">NOV</span>
+                                        <span class="text-xl font-bold">18</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-headline text-lg text-primary group-hover:text-secondary transition-colors">Science Symposium</h4>
+                                        <p class="text-sm text-on-surface-variant">02:00 PM — Auditorium B</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="w-full mt-10 py-3 border border-outline text-primary font-bold text-sm rounded-md hover:bg-surface-container-high transition-all">
+                                Full Calendar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20">
+            <div class="container mx-auto px-8">
+                <div class="bg-primary-container rounded-2xl p-12 lg:p-20 relative overflow-hidden text-center">
+                    <div class="relative z-10 max-w-2xl mx-auto">
+                        <h2 class="font-headline text-4xl text-on-primary mb-6">Begin Your Journey Today</h2>
+                        <p class="text-on-primary/70 text-lg mb-10">Whether you are starting high school or seeking your degree, we have a place for your ambition.</p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <button class="bg-secondary text-on-secondary px-8 py-4 rounded-md font-bold hover:bg-secondary/90 transition-all">Apply Now</button>
+                            <button class="bg-transparent border border-on-primary text-on-primary px-8 py-4 rounded-md font-bold hover:bg-on-primary/10 transition-all">Download Brochure</button>
+                        </div>
+                    </div>
+                    <div class="absolute -top-20 -right-20 w-80 h-80 bg-secondary/10 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-primary/20 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    {% endblock %}
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-highest border-t border-outline-variant/30 py-16">
+        <div class="container mx-auto px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-1">
+                    <span class="font-headline text-2xl font-bold text-primary block mb-6">School Excellence</span>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">
+                        Redefining the standards of modern education for over a century. Committed to excellence, integrity, and global innovation.
+                    </p>
+                </div>
+                <div>
+                    <h5 class="font-bold text-primary text-sm uppercase tracking-widest mb-6">Academics</h5>
+                    <ul class="space-y-4">
+                        <li><a class="text-on-surface-variant hover:text-secondary text-sm transition-colors" href="#">High School</a></li>
+                        <li><a class="text-on-surface-variant hover:text-secondary text-sm transition-colors" href="#">College Programs</a></li>
+                        <li><a class="text-on-surface-variant hover:text-secondary text-sm transition-colors" href="#">Research Labs</a></li>
+                        <li><a class="text-on-surface-variant hover:text-secondary text-sm transition-colors" href="#">Scholarships</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-primary text-sm uppercase tracking-widest mb-6">Resources</h5>
+                    <ul class="space-y-4">
+                        <li><a class="text-on-surface-variant hover:text-secondary text-sm transition-colors" href="#">Admissions</a></li>
+                        <li><a class="text-on-surface-variant hover:text-secondary text-sm transition-colors" href="#">Academic Calendar</a></li>
+                        <li><a class="text-on-surface-variant hover:text-secondary text-sm transition-colors" href="#">Library Access</a></li>
+                        <li><a class="text-on-surface-variant hover:text-secondary text-sm transition-colors" href="#">Portal Login</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold text-primary text-sm uppercase tracking-widest mb-6">Connect</h5>
+                    <ul class="space-y-4">
+                        <li><a class="text-on-surface-variant hover:text-secondary text-sm transition-colors" href="#">Contact Us</a></li>
+                        <li><a class="text-on-surface-variant hover:text-secondary text-sm transition-colors" href="#">Privacy Policy</a></li>
+                        <li><a class="text-on-surface-variant hover:text-secondary text-sm transition-colors" href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-outline italic">
+                <span>© 2024 School Excellence Academy. All rights reserved.</span>
+                <div class="flex gap-6">
+                    <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                    <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+                </div>
+            </div>
         </div>
+    </footer>
+    <script>
+        // Mobile Menu Logic
+        const toggle = document.getElementById('mobile-menu-toggle');
+        const close = document.getElementById('mobile-menu-close');
+        const menu = document.getElementById('mobile-menu');
 
-        <div>
-            <h3 class="text-xl font-semibold mb-4 text-white">Contact</h3>
-            <p>Email: info@winjanacademy.edu</p>
-            <p>Phone: +63 900 000 0000</p>
-        </div>
-
-        <div>
-            <h3 class="text-xl font-semibold mb-4 text-white">Location</h3>
-            <p>Bacolod City, Philippines</p>
-        </div>
-
-    </div>
-
-    <div class="text-center text-gray-500 mt-10">
-        © 2026 Winjan Academy. All rights reserved.
-    </div>
-</footer>
-
+        if (toggle && close && menu) {
+            toggle.addEventListener('click', () => {
+                menu.classList.remove('translate-x-full');
+            });
+            close.addEventListener('click', () => {
+                menu.classList.add('translate-x-full');
+            });
+        }
+    </script>
 </body>
 </html>

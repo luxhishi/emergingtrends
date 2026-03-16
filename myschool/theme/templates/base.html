@@ -1,0 +1,128 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Winjan Academy</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    {% tailwind_css %}
+</head>
+
+<body class="bg-gray-50 font-serif leading-normal tracking-normal">
+
+<!-- Navbar -->
+<nav class="bg-white shadow">
+    <div class="container mx-auto flex justify-between items-center p-4">
+        <h1 class="text-2xl font-bold text-blue-700">Winjan Academy</h1>
+        <div class="space-x-6">
+            <a href="#" class="text-gray-700 hover:text-blue-600">Home</a>
+            <a href="#about" class="text-gray-700 hover:text-blue-600">About</a>
+            <a href="#programs" class="text-gray-700 hover:text-blue-600">Programs</a>
+            <a href="#contact" class="text-gray-700 hover:text-blue-600">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="bg-blue-700 text-white">
+    <div class="container mx-auto px-6 py-24 text-center">
+        <h1 class="text-5xl font-bold mb-6">Welcome to Winjan Academy</h1>
+        <p class="text-xl mb-8">Inspiring students to learn, grow, and succeed.</p>
+        <a href="#programs" class="bg-white text-blue-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-200">
+            Explore Programs
+        </a>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="py-20">
+    <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+        <img src="{% static 'images/school.jpg' %}" class="rounded-xl shadow-lg" alt="School">
+
+        <div>
+            <h2 class="text-3xl font-bold mb-4">About Our School</h2>
+            <p class="text-gray-600 mb-4">
+                Winjan Academy is dedicated to providing quality education that nurtures creativity,
+                critical thinking, and leadership among students.
+            </p>
+            <p class="text-gray-600">
+                Our experienced teachers and modern facilities ensure a supportive learning
+                environment for every student.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Programs -->
+<section id="programs" class="bg-gray-100 py-20">
+    <div class="container mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold mb-12">Our Programs</h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition">
+                <h3 class="text-xl font-semibold mb-4">Elementary</h3>
+                <p class="text-gray-600">
+                    Strong foundation in academics, creativity, and character development.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition">
+                <h3 class="text-xl font-semibold mb-4">Junior High</h3>
+                <p class="text-gray-600">
+                    Developing analytical thinking, collaboration, and leadership skills.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition">
+                <h3 class="text-xl font-semibold mb-4">Senior High</h3>
+                <p class="text-gray-600">
+                    Preparing students for university and professional careers.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="bg-blue-700 text-white py-20">
+    <div class="container mx-auto text-center">
+        <h2 class="text-3xl font-bold mb-6">Start Your Journey With Us</h2>
+        <p class="mb-8">Enroll today and be part of a future of excellence.</p>
+        <a href="#contact" class="bg-white text-blue-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-200">
+            Enroll Now
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact" class="bg-gray-900 text-gray-300 py-10">
+    <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8">
+
+        <div>
+            <h3 class="text-xl font-semibold mb-4 text-white">Winjan Academy</h3>
+            <p>Empowering students with knowledge and values for the future.</p>
+        </div>
+
+        <div>
+            <h3 class="text-xl font-semibold mb-4 text-white">Contact</h3>
+            <p>Email: info@winjanacademy.edu</p>
+            <p>Phone: +63 900 000 0000</p>
+        </div>
+
+        <div>
+            <h3 class="text-xl font-semibold mb-4 text-white">Location</h3>
+            <p>Bacolod City, Philippines</p>
+        </div>
+
+    </div>
+
+    <div class="text-center text-gray-500 mt-10">
+        © 2026 Winjan Academy. All rights reserved.
+    </div>
+</footer>
+
+</body>
+</html>
